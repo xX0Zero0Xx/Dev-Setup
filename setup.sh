@@ -46,7 +46,78 @@ run_vscode() {
 }
 
 run_apps() {
-    run_additional_applications
+    program_menu
+}
+
+pause_after_action() {
+    echo ""
+    read -rp "Presiona Enter para continuar..."
+}
+
+program_menu() {
+    local selection index installer
+
+    while true; do
+        show_banner
+        echo "Selecciona un programa para instalar:"
+        for ((index = 0; index < ${#APPLICATION_LABELS[@]}; index++)); do
+            printf '  %2d) %s\n' "$((index + 1))" "${APPLICATION_LABELS[index]}"
+        done
+        echo "  13) Instalar todas las aplicaciones"
+        echo "  14) Volver al menú principal"
+        echo ""
+        read -rp "Ingresa tu opción [1-14]: " selection
+        echo ""
+
+        case "$selection" in
+            1|2|3|4|5|6|7|8|9|10|11|12)
+                index=$((selection - 1))
+                installer="${APPLICATION_INSTALLERS[index]}"
+                log_info "Instalando ${APPLICATION_LABELS[index]}..."
+                if "$installer"; then
+                    log_success "${APPLICATION_LABELS[index]} completado"
+                else
+                    log_error "Falló la instalación de ${APPLICATION_LABELS[index]}"
+                fi
+                pause_after_action
+                ;;
+            13)
+                if run_all_apps; then
+                    :
+                fi
+                pause_after_action
+                ;;
+            14|q|Q)
+                return
+                ;;
+            *)
+                log_error "Opción no válida. Intenta nuevamente."
+                sleep 1
+                ;;
+        esac
+    done
+}
+
+run_all_apps() {
+    local index installer failed_count=0
+
+    for ((index = 0; index < ${#APPLICATION_INSTALLERS[@]}; index++)); do
+        installer="${APPLICATION_INSTALLERS[index]}"
+        log_info "Instalando ${APPLICATION_LABELS[index]}..."
+        if "$installer"; then
+            log_success "${APPLICATION_LABELS[index]} completado"
+        else
+            failed_count=$((failed_count + 1))
+            log_error "Falló la instalación de ${APPLICATION_LABELS[index]}; continúa con la siguiente aplicación"
+        fi
+    done
+
+    if [ "$failed_count" -eq 0 ]; then
+        log_success "Todas las aplicaciones están instaladas."
+    else
+        log_warning "Instalaciones completadas con $failed_count error(es)."
+        return 1
+    fi
 }
 
 run_update() {
@@ -85,27 +156,26 @@ interactive_menu() {
         case "$opt" in
             1)
                 run_all
-                break
+                pause_after_action
                 ;;
             2)
                 run_system
-                break
+                pause_after_action
                 ;;
             3)
                 run_check
-                break
+                pause_after_action
                 ;;
             4)
                 run_vscode
-                break
+                pause_after_action
                 ;;
             5)
                 run_update
-                break
+                pause_after_action
                 ;;
             6)
-                run_apps
-                break
+                program_menu
                 ;;
             7)
                 log_info "Operación cancelada."
