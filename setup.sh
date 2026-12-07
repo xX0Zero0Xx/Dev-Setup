@@ -4,6 +4,7 @@ set -e
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$PROJECT_ROOT/linux/lib/common.sh"
+source "$PROJECT_ROOT/linux/lib/applications.sh"
 
 show_banner() {
     echo -e "${BLUE}"
@@ -22,6 +23,7 @@ show_help() {
     echo "  -s, --system     Instalar dependencias del sistema, PHP, Node.js y Composer"
     echo "  -c, --check      Verificar estado y versiones de las herramientas instaladas"
     echo "  -v, --vscode     Instalar extensiones y configuración recomendada de VS Code"
+    echo "  --apps           Abrir el checklist de aplicaciones adicionales"
     echo "  -u, --update     Actualizar paquetes del sistema y Composer"
     echo "  -h, --help       Mostrar esta ayuda"
     echo ""
@@ -41,6 +43,10 @@ run_check() {
 run_vscode() {
     log_info "Paso 3: Configuración de VS Code..."
     bash "$PROJECT_ROOT/linux/04-vscode.sh"
+}
+
+run_apps() {
+    run_additional_applications
 }
 
 run_update() {
@@ -70,9 +76,10 @@ interactive_menu() {
         echo "  3) 🔍 Verificar estado de herramientas y versiones"
         echo "  4) 🎨 Configurar VS Code (Extensiones y Settings)"
         echo "  5) 🔄 Actualizar paquetes del sistema"
-        echo "  6) ❌ Salir"
+        echo "  6) 🧰 Instalar aplicaciones adicionales"
+        echo "  7) ❌ Salir"
         echo ""
-        read -rp "Ingresa tu opción [1-6]: " opt
+        read -rp "Ingresa tu opción [1-7]: " opt
         echo ""
 
         case "$opt" in
@@ -97,6 +104,10 @@ interactive_menu() {
                 break
                 ;;
             6)
+                run_apps
+                break
+                ;;
+            7)
                 log_info "Operación cancelada."
                 exit 0
                 ;;
@@ -121,6 +132,9 @@ case "$1" in
         ;;
     -v|--vscode)
         run_vscode
+        ;;
+    --apps)
+        run_apps
         ;;
     -u|--update)
         run_update

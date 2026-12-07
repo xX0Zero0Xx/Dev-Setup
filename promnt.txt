@@ -1,0 +1,13 @@
+programas a instalar 
+
+Brave origin --> Linux
+Brave --> Windows
+VS Code --> Linux/Windows (Desde el sitio oficial)
+Cisco Packet Tracer --> Linux/Windows
+OnlyOffice --> Linux (Desde el sitio oficial)
+GNOME Boxes --> Linux (Desde apt)
+Minecraft Bedorck Launcher --> Linux (Desde Flatpack)
+Teams --> Linux (Desde Flatpack)
+Zazap (Whatsapp) --> Linux (Desde Flatpack)
+MySQL/MariaDB --> Linux/Windows (Desde el sitio oficial) (PHP nativo + MariaDB + Nginx)
+Apache2 --> Linux/Windows (Desde el sitio oficial)

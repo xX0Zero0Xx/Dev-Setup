@@ -32,13 +32,13 @@
 
 El proyecto utiliza una configuración centralizada en [`config/versiones.conf`](config/versiones.conf):
 
-| Herramienta | Versión Requerida | Gestor en Linux | Gestor en Windows |
-| :--- | :--- | :--- | :--- |
-| **PHP** | `8.3.x` | PPA `ondrej/php` | Chocolatey |
-| **Composer** | `2.7.x` | Instalador oficial | Chocolatey |
-| **Node.js** | `20.x (LTS)` | NodeSource Repository | Chocolatey |
-| **npm** | `10.x` | NodeSource / npm | Chocolatey |
-| **Git** | `≥ 2.40` | `apt-get` | Chocolatey |
+| Herramienta  | Versión Requerida | Gestor en Linux       | Gestor en Windows |
+| :----------- | :---------------- | :-------------------- | :---------------- |
+| **PHP**      | `8.3.x`           | PPA `ondrej/php`      | Chocolatey        |
+| **Composer** | `2.7.x`           | Instalador oficial    | Chocolatey        |
+| **Node.js**  | `20.x (LTS)`      | NodeSource Repository | Chocolatey        |
+| **npm**      | `10.x`            | NodeSource / npm      | Chocolatey        |
+| **Git**      | `≥ 2.40`          | `apt-get`             | Chocolatey        |
 
 ---
 
@@ -47,19 +47,22 @@ El proyecto utiliza una configuración centralizada en [`config/versiones.conf`]
 El instalador configura automáticamente las extensiones del espacio de trabajo:
 
 ### 🐘 Desarrollo PHP & Laravel
+
 - **`bmewburn.vscode-intelephense-client`**: Autocompletado inteligente, tipado estático y análisis de código PHP.
 - **`onecentlin.laravel-blade`**: Resaltado de sintaxis y formateo para plantillas Blade (`.blade.php`).
 - **`onecentlin.laravel5-snippets`**: Atajos y fragmentos rápidos para rutas, controladores, modelos y vistas.
 - **`amiralizadeh9480.laravel-extra-intellisense`**: Autocompletado contextual de rutas, configs, vistas y traducciones.
 
 ### ⚡ Productividad y Utilidades
+
 - **`esbenp.prettier-vscode`**: Formateador consistente de código.
-- **`eamodio.gitlens`**: Visualización avanzada de Git, autoría de líneas (*git blame*) e historial.
+- **`eamodio.gitlens`**: Visualización avanzada de Git, autoría de líneas (_git blame_) e historial.
 - **`formulahendry.code-runner`**: Ejecución rápida de fragmentos y scripts desde el editor.
 - **`christian-kohler.path-intellisense`**: Autocompletado inteligente de rutas de archivos en `require`/`import`.
 - **`cweijan.vscode-office`**: Visualizador integrado para archivos Office (`.xlsx`, `.docx`), Markdown y PDF.
 
 ### 🎨 Apariencia y Legibilidad
+
 - **`webdevnerdstuff.neon-bunny`**: Tema visual personalizado Neon Bunny.
 - **`oderwat.indent-rainbow`**: Coloreo de niveles de indentación para estructurar bloques de código.
 - **`johnpapa.vscode-peacock`**: Cambio de color del marco de VS Code para diferenciar proyectos.
@@ -79,20 +82,32 @@ cd Dev-Setup
 ### 2. Ejecutar mediante el Asistente Interactivo (Recomendado)
 
 #### 🐧 En Linux
+
 ```bash
 chmod +x setup.sh
 ./setup.sh
 ```
+
 > O ejecuta todo el flujo directamente sin confirmaciones:
+>
 > ```bash
 > ./setup.sh --all
 > ```
+>
+> Para seleccionar aplicaciones adicionales desde el checklist:
+>
+> ```bash
+> ./setup.sh --apps
+> ```
 
 #### 🪟 En Windows (PowerShell como Administrador)
+
 ```powershell
 .\setup.ps1
 ```
+
 > O ejecuta todo el flujo directamente:
+>
 > ```powershell
 > .\setup.ps1 -All
 > ```
@@ -102,6 +117,7 @@ chmod +x setup.sh
 ### 3. O ejecutar scripts paso a paso
 
 #### 🐧 Linux:
+
 ```bash
 sudo ./linux/01-sistema.sh   # 1. Instala paquetes base, repositorios, PHP, Node y Composer
 ./linux/02-verificar.sh      # 2. Verifica el estado y versiones de las herramientas
@@ -110,6 +126,7 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 ```
 
 #### 🪟 Windows (PowerShell como Administrador):
+
 ```powershell
 .\windows\01-sistema.ps1     # 1. Instala Chocolatey, herramientas y habilita extensiones PHP
 .\windows\02-verificar.ps1   # 2. Verifica herramientas y versiones instaladas
@@ -119,25 +136,37 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 
 ---
 
+## 🧰 Aplicaciones adicionales en Linux
+
+Desde la opción **Instalar aplicaciones adicionales** del menú de `setup.sh` (o con `./setup.sh --apps`) puedes seleccionar varias aplicaciones para instalar en una sola sesión. Los módulos están separados en `linux/lib/modules/`; las instalaciones APT son idempotentes y las aplicaciones Flatpak se instalan en el perfil del usuario actual.
+
+La lista incluye **Brave Origin** (`brave-origin`), VS Code desde el repositorio oficial de Microsoft, ONLYOFFICE, GNOME Boxes, Cisco Packet Tracer, Minecraft Bedrock Launcher, Teams, ZapZap, MariaDB, Nginx, Apache2 y el stack LEMP. El módulo LEMP instala PHP-FPM, `php-mysql`, MariaDB y Nginx.
+
+Para Packet Tracer, proporciona la ruta al `.deb` oficial cuando se solicite; si existe un archivo cuyo nombre contiene `PacketTracer` en `~/Downloads`, se ofrece como valor predeterminado. **Brave Origin es únicamente el paquete seleccionado para Linux**. La futura instalación de Brave en Windows debe usar Brave Standard y permanece separada de estos módulos Linux.
+
+---
+
 ## ❓ Preguntas Frecuentes y Solución de Errores Comunes
 
 ### 1. 🪟 Windows: `'php'`, `'composer'` o `'node'` no se reconocen como un comando ejecutable
-* **Causa**: La terminal de PowerShell o CMD actual se abrió antes de la instalación y no ha recargado la variable de entorno `PATH`.
-* **Solución**:
+
+- **Causa**: La terminal de PowerShell o CMD actual se abrió antes de la instalación y no ha recargado la variable de entorno `PATH`.
+- **Solución**:
   1. **Reiniciar la terminal**: Cierra PowerShell o VS Code y vuelve a abrirlo.
   2. **Refrescar variables en la sesión actual**: Ejecuta en PowerShell:
      ```powershell
      $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
      ```
   3. **Verificación manual del PATH**: Si persiste, asegúrate de que `C:\tools\php83` y `C:\ProgramData\ComposerSetup\bin` estén en las Variables de Entorno del Sistema:
-     - Presiona `Win + R` ➔ escribe `sysdm.cpl` ➔ pestaña *Opciones avanzadas* ➔ *Variables de entorno*.
-     - En *Variables del sistema*, edita la variable `Path` y añade la ruta de PHP (ej. `C:\tools\php83`).
+     - Presiona `Win + R` ➔ escribe `sysdm.cpl` ➔ pestaña _Opciones avanzadas_ ➔ _Variables de entorno_.
+     - En _Variables del sistema_, edita la variable `Path` y añade la ruta de PHP (ej. `C:\tools\php83`).
 
 ---
 
 ### 2. 🪟 Windows: Error de extensiones de PHP faltantes (`curl`, `mbstring`, `pdo_mysql`, `openssl`)
-* **Causa**: En Windows, PHP instala las extensiones pero vienen comentadas por defecto en `php.ini`.
-* **Solución**:
+
+- **Causa**: En Windows, PHP instala las extensiones pero vienen comentadas por defecto en `php.ini`.
+- **Solución**:
   - El script `setup.ps1` las habilita automáticamente.
   - Para hacerlo de forma manual, abre `C:\tools\php83\php.ini` (o tu ruta de instalación de PHP) con un editor de texto y asegúrate de que las siguientes líneas **no** tengan un punto y coma (`;`) al inicio:
     ```ini
@@ -156,8 +185,9 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 ---
 
 ### 3. 🪟 Windows: La ejecución de scripts está deshabilitada (`ExecutionPolicy`)
-* **Error**: `setup.ps1 no se puede cargar porque la ejecución de scripts está deshabilitada en este sistema`.
-* **Solución**: Abre PowerShell como Administrador y habilita la ejecución de scripts locales con:
+
+- **Error**: `setup.ps1 no se puede cargar porque la ejecución de scripts está deshabilitada en este sistema`.
+- **Solución**: Abre PowerShell como Administrador y habilita la ejecución de scripts locales con:
   ```powershell
   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
   ```
@@ -165,14 +195,16 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 ---
 
 ### 4. 🐧 Linux: Error al instalar extensiones de VS Code con `sudo`
-* **Error**: `Cannot be run as root` o las extensiones se instalan en `/root/.vscode/extensions` y no aparecen en tu usuario.
-* **Solución**: No ejecutes `./linux/04-vscode.sh` ni la parte de VS Code con `sudo`. Las extensiones del editor pertenecen al perfil del usuario actual.
+
+- **Error**: `Cannot be run as root` o las extensiones se instalan en `/root/.vscode/extensions` y no aparecen en tu usuario.
+- **Solución**: No ejecutes `./linux/04-vscode.sh` ni la parte de VS Code con `sudo`. Las extensiones del editor pertenecen al perfil del usuario actual.
 
 ---
 
 ### 5. 💻 El comando `code` no se reconoce en la terminal
-* **Causa**: Visual Studio Code no está en la variable `PATH` de tu sistema.
-* **Solución**:
+
+- **Causa**: Visual Studio Code no está en la variable `PATH` de tu sistema.
+- **Solución**:
   - Abre VS Code.
   - Presiona `Ctrl + Shift + P` (o `Cmd + Shift + P` en macOS).
   - Escribe `Shell Command: Install 'code' command in PATH` y presiona Enter.
@@ -181,10 +213,13 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 ---
 
 ### 6. 📝 ¿Dónde se guardan los registros de instalación?
+
 Todos los pasos de instalación y actualización registran su salida detallada en archivos fechados dentro del directorio `logs/`:
+
 ```bash
 logs/setup_YYYY-MM-DD.log
 ```
+
 Si algún comando de `apt` o `choco` falla, puedes consultar dicho archivo para ver la traza de error completa.
 
 ---
@@ -203,7 +238,11 @@ Dev-Setup/
 │   ├── 02-verificar.sh      # Verificación del entorno
 │   ├── 03-actualizar.sh     # Actualización de paquetes
 │   ├── 04-vscode.sh         # Instalación de extensiones de VS Code
-│   └── lib/                 # Librerías auxiliares (common, install, verify, vscode)
+│   └── lib/
+│       ├── applications.sh  # Checklist y registro de aplicaciones adicionales
+│       ├── flatpak.sh       # Helper para Flatpak y Flathub
+│       ├── install.sh       # Helpers de instalación APT
+│       └── modules/         # Un módulo independiente por aplicación Linux
 ├── windows/
 │   ├── 01-sistema.ps1       # Aprovisionamiento del sistema (Windows)
 │   ├── 02-verificar.ps1     # Verificación del entorno
