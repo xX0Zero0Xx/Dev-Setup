@@ -13,6 +13,7 @@ RECOMMENDED_EXTENSIONS=(
     "formulahendry.code-runner"                   # Ejecución rápida de fragmentos de código
     "christian-kohler.path-intellisense"          # Autocompletado inteligente de rutas de archivos
     "cweijan.vscode-office"                       # Visor de archivos Office (Excel, Word, etc.)
+    "usernamehw.errorlens"                        # Muestra errores y advertencias en línea
 
     # Apariencia & UI
     "webdevnerdstuff.neon-bunny"                  # Tema visual Neon Bunny

@@ -139,13 +139,18 @@ install_php_packages() {
 }
 
 setup_nodejs_repository() {
-    local node_major="${NODE_REQUIRED_VERSION:-20}"
+    local node_major="${NODE_REQUIRED_VERSION:-24}"
     log_info "Verificando repositorio NodeSource para Node.js ${node_major}.x..."
-    if ! grep -q "nodesource" /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null; then
+    if ! grep -qE "nodesource.*node_${node_major}\.x|node_${node_major}\.x.*nodesource" \
+        /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null; then
         log_info "Configurando repositorio NodeSource (${node_major}.x)..."
         local setup_script="/tmp/nodesource_setup_${node_major}.sh"
-        curl -fsSL "https://deb.nodesource.com/setup_${node_major}.x" -o "$setup_script"
-        run_logged "Ejecutar script NodeSource $node_major.x" bash "$setup_script"
+        run_logged "Descarga del instalador NodeSource $node_major.x" \
+            curl -fsSL "https://deb.nodesource.com/setup_${node_major}.x" -o "$setup_script" || return $?
+        if ! run_logged "Ejecutar script NodeSource $node_major.x" bash "$setup_script"; then
+            rm -f "$setup_script"
+            return 1
+        fi
         rm -f "$setup_script"
         log_success "Repositorio NodeSource configurado."
     else
@@ -154,37 +159,89 @@ setup_nodejs_repository() {
 }
 
 install_nodejs_packages() {
-    if command -v node > /dev/null 2>&1 && command -v npm > /dev/null 2>&1; then
-        log_success "Node.js y npm ya están instalados ($(node -v), npm $(npm -v))"
-    else
-        log_info "Instalando Node.js y npm..."
-        run_logged "Instalación de nodejs" apt-get install -y nodejs
-        log_success "Node.js y npm instalados correctamente."
+    local node_version=""
+    local npm_version=""
+
+    if command -v node > /dev/null 2>&1; then
+        node_version="$(node -p 'process.versions.node' 2>/dev/null || true)"
     fi
+    if command -v npm > /dev/null 2>&1; then
+        npm_version="$(npm -v 2>/dev/null || true)"
+    fi
+
+    if [ -z "$node_version" ] || ! version_ge "$node_version" "$NODE_REQUIRED_VERSION"; then
+        log_info "Instalando/actualizando Node.js a la versión mínima $NODE_REQUIRED_VERSION..."
+        run_root_logged "Instalación de Node.js" apt-get install -y nodejs || return $?
+        node_version="$(node -p 'process.versions.node' 2>/dev/null || true)"
+        npm_version="$(npm -v 2>/dev/null || true)"
+    fi
+
+    if [ -z "$npm_version" ] || ! version_ge "$npm_version" "$NPM_REQUIRED_VERSION"; then
+        if ! command -v npm > /dev/null 2>&1; then
+            log_error "Node.js se instaló, pero el comando npm no está disponible"
+            return 1
+        fi
+        log_info "Actualizando npm a la versión mínima $NPM_REQUIRED_VERSION..."
+        run_logged "Actualización global de npm" npm install --global "npm@${NPM_REQUIRED_VERSION}" || return $?
+        npm_version="$(npm -v 2>/dev/null || true)"
+    fi
+
+    if [ -z "$node_version" ] || ! version_ge "$node_version" "$NODE_REQUIRED_VERSION"; then
+        log_error "Node.js instalado ($node_version) no cumple el mínimo $NODE_REQUIRED_VERSION"
+        return 1
+    fi
+    if [ -z "$npm_version" ] || ! version_ge "$npm_version" "$NPM_REQUIRED_VERSION"; then
+        log_error "npm instalado ($npm_version) no cumple el mínimo $NPM_REQUIRED_VERSION"
+        return 1
+    fi
+
+    log_success "Node.js $node_version y npm $npm_version están instalados"
 }
 
 install_composer() {
+    local installed_version=""
+    local clean_version=""
+
     if command -v composer > /dev/null 2>&1; then
-        log_success "Composer ya está instalado ($(composer --version 2>/dev/null | head -n 1 | awk '{print $3}'))"
-    else
-        log_info "Instalando Composer..."
-        local temp_installer="/tmp/composer-setup.php"
-        local expected_sig
-        expected_sig="$(php -r 'copy("https://composer.github.io/installer.sig", "php://stdout");' 2>/dev/null || true)"
-
-        php -r "copy('https://getcomposer.org/installer', '$temp_installer');"
-        local actual_sig
-        actual_sig="$(php -r "echo hash_file('sha384', '$temp_installer');" 2>/dev/null || true)"
-
-        if [ -n "$expected_sig" ] && [ "$expected_sig" != "$actual_sig" ]; then
-            log_error "Firma de verificación de Composer inválida."
-            rm -f "$temp_installer"
-            return 1
+        installed_version="$(composer --version 2>/dev/null | awk '{print $3}' | head -n 1)"
+        clean_version="$(printf '%s' "$installed_version" | grep -oE '[0-9]+(\.[0-9]+)*' | head -n 1)"
+        if [ -n "$clean_version" ] && version_ge "$clean_version" "$COMPOSER_REQUIRED_VERSION"; then
+            log_success "Composer $clean_version ya cumple el mínimo requerido"
+            return 0
         fi
-
-        run_logged "Instalación de Composer binario" php "$temp_installer" --quiet --install-dir=/usr/local/bin --filename=composer
-        rm -f "$temp_installer"
-        chmod +x /usr/local/bin/composer 2>/dev/null || true
-        log_success "Composer instalado correctamente en /usr/local/bin/composer."
+        log_warning "Composer instalado ($installed_version) no cumple el mínimo $COMPOSER_REQUIRED_VERSION"
     fi
+
+    log_info "Instalando/actualizando Composer..."
+    local temp_installer="/tmp/composer-setup.php"
+    local expected_sig actual_sig
+
+    if ! expected_sig="$(curl -fsSL https://composer.github.io/installer.sig)"; then
+        log_error "No se pudo descargar la firma oficial del instalador de Composer"
+        return 1
+    fi
+    if [[ ! "$expected_sig" =~ ^[[:xdigit:]]{96}$ ]]; then
+        log_error "La firma descargada del instalador de Composer no tiene un formato válido"
+        return 1
+    fi
+    if ! run_logged "Descarga del instalador de Composer" \
+        curl -fsSL https://getcomposer.org/installer -o "$temp_installer"; then
+        rm -f "$temp_installer"
+        return 1
+    fi
+
+    actual_sig="$(php -r "echo hash_file('sha384', '$temp_installer');" 2>/dev/null || true)"
+    if [ "$expected_sig" != "$actual_sig" ]; then
+        log_error "Firma de verificación de Composer inválida."
+        rm -f "$temp_installer"
+        return 1
+    fi
+
+    if ! run_logged "Instalación de Composer binario" php "$temp_installer" --quiet --install-dir=/usr/local/bin --filename=composer; then
+        rm -f "$temp_installer"
+        return 1
+    fi
+    rm -f "$temp_installer"
+    chmod +x /usr/local/bin/composer
+    log_success "Composer instalado correctamente en /usr/local/bin/composer."
 }

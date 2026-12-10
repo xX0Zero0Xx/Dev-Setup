@@ -52,7 +52,7 @@ verify_composer() {
         if [ -n "$COMPOSER_REQUIRED_VERSION" ] && version_ge "$clean_ver" "$COMPOSER_REQUIRED_VERSION"; then
             log_info "Composer $clean_ver (Cumple requisito >= $COMPOSER_REQUIRED_VERSION)"
         else
-            log_info "Composer $clean_ver instalado"
+            log_warning "Composer $clean_ver es inferior a la versión requerida ($COMPOSER_REQUIRED_VERSION)"
         fi
     else
         log_error "Composer no está instalado. Ejecuta ./linux/01-sistema.sh para instalarlo."

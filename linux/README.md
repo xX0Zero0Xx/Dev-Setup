@@ -1,6 +1,6 @@
-# 🐧 Guía de Instalación para Linux (Ubuntu / Linux Mint / Debian)
+# 🐧 Guía de Instalación para Linux Mint
 
-Esta guía detalla el proceso de aprovisionamiento automatizado del entorno de desarrollo en sistemas basados en Debian/Ubuntu.
+Esta guía cubre Linux Mint 21.x (base Ubuntu 22.04 Jammy) y Linux Mint 22.x (base Ubuntu 24.04 Noble). Los repositorios de PHP y Node.js se configuran para estas bases de Ubuntu; otras distribuciones no están dentro del alcance validado.
 
 ---
 
@@ -28,7 +28,7 @@ Si prefieres ejecutar cada fase de manera manual, asegúrate de otorgar permisos
 # 1. Otorgar permisos de ejecución
 chmod -R +x linux/
 
-# 2. Instalar paquetes base, PPA de PHP 8.3, Node.js 20 y Composer
+# 2. Instalar paquetes base, PPA de PHP 8.3, Node.js 24 LTS y Composer
 sudo ./linux/01-sistema.sh
 
 # 3. Verificar estado y versiones de las herramientas (Sin sudo)
@@ -47,21 +47,21 @@ sudo ./linux/03-actualizar.sh
 
 * [**`01-sistema.sh`**](01-sistema.sh) *(Requiere `sudo`)*:
   * Actualiza los repositorios de `apt`.
-  * Instala utilidades base (`git`, `curl`, `wget`, `zip`, `unzip`, `ca-certificates`, `gnupg`, `lsb-release`).
+  * Instala utilidades base (`git`, `curl`, `wget`, `zip`, `unzip`, `ca-certificates`, `gnupg`, `lsb-release`, `software-properties-common`).
   * Añade el repositorio PPA `ppa:ondrej/php` e instala PHP 8.3 con sus módulos clave.
-  * Añade el repositorio oficial de **NodeSource** e instala Node.js 20 y npm 10.
+  * Añade el repositorio oficial de **NodeSource** para Node.js 24 LTS. Comprueba los mínimos de Node.js y npm y actualiza npm si hace falta.
   * Descarga, verifica con SHA-384 e instala Composer en `/usr/local/bin/composer`.
 
 * [**`02-verificar.sh`**](02-verificar.sh) *(Usuario normal)*:
   * Valida que cada comando esté disponible en el `PATH`.
-  * Comprueba semánticamente que las versiones cumplan los mínimos requeridos en [`config/versiones.conf`](../config/versiones.conf).
+  * Comprueba semánticamente que las versiones cumplan los mínimos requeridos (PHP 8.3, Composer 2.7, Node.js 24, npm 11 y Git 2.34) en [`config/versiones.conf`](../config/versiones.conf).
 
 * [**`03-actualizar.sh`**](03-actualizar.sh) *(Requiere `sudo`)*:
   * Ejecuta `apt-get update && apt-get upgrade`.
-  * Actualiza Composer con `composer self-update`.
+  * Intenta actualizar Composer y muestra una advertencia explícita si la operación falla.
 
 * [**`04-vscode.sh`**](04-vscode.sh) *(Usuario normal)*:
-  * Instala las 13 extensiones recomendadas para PHP/Laravel, productividad y estética.
+  * Instala las 14 extensiones recomendadas para PHP/Laravel, productividad y estética.
   * Aplica la plantilla recomendada en `~/.config/Code/User/settings.json`.
 
 ---

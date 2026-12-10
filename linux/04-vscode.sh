@@ -9,7 +9,8 @@ source "$SCRIPT_DIR/lib/vscode.sh"
 
 # validar que no se ejecute como root
 if [ "$EUID" -eq 0 ]; then
-    log_warning "Este script no debe ejecutarse con sudo/root para que las extensiones se instalen en el perfil de tu usuario."
+    log_error "No ejecutes este script con sudo/root; las extensiones deben instalarse en tu perfil de usuario."
+    exit 1
 fi
 
 echo "Configurando extensiones de VS Code"

@@ -5,6 +5,7 @@ APPLICATIONS_MODULE_DIR="$APPLICATIONS_LIB_DIR/modules"
 
 source "$APPLICATIONS_LIB_DIR/install.sh"
 source "$APPLICATIONS_LIB_DIR/flatpak.sh"
+load_config
 source "$APPLICATIONS_MODULE_DIR/brave-origin.sh"
 source "$APPLICATIONS_MODULE_DIR/vscode.sh"
 source "$APPLICATIONS_MODULE_DIR/onlyoffice.sh"

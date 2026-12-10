@@ -31,13 +31,8 @@ function Install-DevTools {
     choco install composer -y --no-progress
 
     # Node.js
-    if ($global:NODE_REQUIRED_VERSION) {
-        Write-Info "Instalando Node.js $global:NODE_REQUIRED_VERSION..."
-        choco install nodejs --version $global:NODE_REQUIRED_VERSION -y --no-progress
-    } else {
-        Write-Info "Instalando Node.js LTS..."
-        choco install nodejs-lts -y --no-progress
-    }
+    Write-Info "Instalando Node.js LTS (mínimo requerido: $global:NODE_REQUIRED_VERSION)..."
+    choco install nodejs-lts -y --no-progress
 
     # Configurar extensiones de PHP en php.ini
     Enable-PhpExtensions-Win

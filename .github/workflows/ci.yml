@@ -24,6 +24,7 @@ jobs:
           bash -n setup.sh
           bash -n linux/*.sh
           bash -n linux/lib/*.sh
+          bash -n linux/lib/modules/*.sh
 
       - name: Test CLI Runner Help
         run: |

@@ -20,8 +20,11 @@ log_success "Paquetes del sistema actualizados."
 
 if command -v composer > /dev/null 2>&1; then
     log_info "Actualizando Composer..."
-    run_logged "Actualización de Composer" composer self-update || true
-    log_success "Composer actualizado."
+    if run_logged "Actualización de Composer" composer self-update; then
+        log_success "Composer actualizado."
+    else
+        log_warning "No se pudo actualizar Composer; revisa el registro para más detalles."
+    fi
 fi
 
 log_success "¡Actualización del entorno completada con éxito!"

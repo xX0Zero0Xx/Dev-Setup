@@ -11,9 +11,9 @@
 
 - 📦 **Instalación de dependencias base del sistema** (`git`, `curl`, `wget`, certificados, etc.).
 - 🐘 **Aprovisionamiento completo de PHP (8.3)** y todas sus extensiones necesarias para Laravel (`mbstring`, `mysql`, `xml`, `curl`, `zip`, `intl`, `sqlite3`, etc.).
-- 📦 **Instalación y configuración de Composer (2.7)**.
-- 🟢 **Instalación de Node.js (20 LTS) y npm (10)**.
-- 🎨 **Instalación y configuración automática de 13 extensiones recomendadas para VS Code**.
+- 📦 **Instalación y configuración de Composer (mínimo 2.7)**.
+- 🟢 **Instalación de Node.js (24 LTS) y npm (11)**.
+- 🎨 **Instalación y configuración automática de 14 extensiones recomendadas para VS Code**.
 - ⚙️ **Configuración predeterminada de VS Code** (`settings.json`) con formateo automático al guardar y soporte para Blade.
 - 🔍 **Validación semántica de versiones instaladas**.
 - 📝 **Registro centralizado de logs** en la carpeta `logs/`.
@@ -22,23 +22,26 @@
 
 ## 💻 Requisitos Previos
 
-- **Linux**: Distribuciones basadas en Debian/Ubuntu (Ubuntu 20.04+, Linux Mint 21+, Debian 11+) con soporte para `apt`.
+- **Linux**: Linux Mint 21.x y 22.x (basado en Ubuntu Jammy/Noble) con soporte para `apt`.
 - **Windows**: Windows 10 / Windows 11 (PowerShell 5.1 o PowerShell 7).
 - Conexión a Internet activa.
 
 ---
 
-## 🛠️ Herramientas y Versiones Estandarizadas
+## 🛠️ Herramientas de Desarrollo
 
 El proyecto utiliza una configuración centralizada en [`config/versiones.conf`](config/versiones.conf):
 
-| Herramienta  | Versión Requerida | Gestor en Linux       | Gestor en Windows |
-| :----------- | :---------------- | :-------------------- | :---------------- |
-| **PHP**      | `8.3.x`           | PPA `ondrej/php`      | Chocolatey        |
-| **Composer** | `2.7.x`           | Instalador oficial    | Chocolatey        |
-| **Node.js**  | `20.x (LTS)`      | NodeSource Repository | Chocolatey        |
-| **npm**      | `10.x`            | NodeSource / npm      | Chocolatey        |
-| **Git**      | `≥ 2.40`          | `apt-get`             | Chocolatey        |
+| Herramienta | Versión mínima | ¿Para qué sirve? | Instalación |
+| :-- | :-- | :-- | :-- |
+| **PHP** | `8.3` | Lenguaje y runtime del backend; se instala con extensiones para Laravel, bases de datos, XML, imágenes, compresión e internacionalización. | PPA `ondrej/php` en Linux; Chocolatey en Windows |
+| **Composer** | `2.7` | Administra las dependencias PHP del proyecto y permite crear proyectos Laravel. | Instalador oficial en Linux; Chocolatey en Windows |
+| **Node.js** | `24 (LTS)` | Runtime para ejecutar herramientas JavaScript y procesos de compilación del frontend. | NodeSource en Linux; canal LTS de Chocolatey en Windows |
+| **npm** | `11` | Instala y administra las dependencias JavaScript. | Incluido con Node.js; se actualiza si no cumple el mínimo |
+| **Git** | `2.34` | Control de versiones para registrar cambios y trabajar con repositorios. | `apt` en Linux; Chocolatey en Windows |
+| **Visual Studio Code** | — | Editor de código; Dev Setup configura extensiones y ajustes recomendados. En Linux también puede instalarse como aplicación adicional. | Repositorio oficial de Microsoft en Linux; instalación previa en Windows |
+
+Como utilidades base, Linux instala `curl` y `wget` para descargar recursos, `zip` y `unzip` para archivos comprimidos, `ca-certificates` y `gnupg` para validar repositorios, `lsb-release` para identificar la distribución y `software-properties-common` para gestionar PPAs.
 
 ---
 
@@ -60,6 +63,7 @@ El instalador configura automáticamente las extensiones del espacio de trabajo:
 - **`formulahendry.code-runner`**: Ejecución rápida de fragmentos y scripts desde el editor.
 - **`christian-kohler.path-intellisense`**: Autocompletado inteligente de rutas de archivos en `require`/`import`.
 - **`cweijan.vscode-office`**: Visualizador integrado para archivos Office (`.xlsx`, `.docx`), Markdown y PDF.
+- **`usernamehw.errorlens` (Error Lens)**: Muestra errores y advertencias directamente en la línea del código.
 
 ### 🎨 Apariencia y Legibilidad
 
@@ -138,11 +142,25 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 
 ## 🧰 Aplicaciones adicionales en Linux
 
-Desde la opción **Instalar aplicaciones adicionales** del menú de `setup.sh` (o con `./setup.sh --apps`) puedes seleccionar varias aplicaciones para instalar en una sola sesión. Los módulos están separados en `linux/lib/modules/`; las instalaciones APT son idempotentes y las aplicaciones Flatpak se instalan en el perfil del usuario actual.
+Desde **Instalar aplicaciones adicionales** en el menú de `setup.sh` o mediante `./setup.sh --apps`, selecciona una o varias aplicaciones. Los módulos están separados en `linux/lib/modules/`; APT instala paquetes del sistema y Flatpak instala aplicaciones en el perfil del usuario actual.
 
-La lista incluye **Brave Origin** (`brave-origin`), VS Code desde el repositorio oficial de Microsoft, ONLYOFFICE, GNOME Boxes, Cisco Packet Tracer, Minecraft Bedrock Launcher, Teams, ZapZap, Juk, MariaDB, Nginx, Apache2 y el stack LEMP. El módulo LEMP instala PHP-FPM, `php-mysql`, MariaDB y Nginx.
+| Aplicación | ¿Qué hace? | Método |
+| :-- | :-- | :-- |
+| **Brave Origin** | Navegador web de la familia Brave, centrado en privacidad y bloqueo de anuncios y rastreadores. | Instalador de Brave Origin |
+| **Visual Studio Code** | Editor de código con soporte para extensiones y configuración del proyecto. | Repositorio oficial de Microsoft |
+| **ONLYOFFICE Desktop Editors** | Suite de escritorio para documentos de texto, hojas de cálculo y presentaciones. | Repositorio APT de ONLYOFFICE |
+| **GNOME Boxes** | Interfaz sencilla para crear y administrar máquinas virtuales. | APT |
+| **Cisco Packet Tracer** | Simulador educativo de redes para diseñar y probar topologías y configuraciones. | Paquete `.deb` oficial proporcionado por el usuario |
+| **Minecraft Bedrock Launcher** | Launcher de la comunidad para ejecutar Minecraft Bedrock en Linux. | Flatpak (`io.mrarm.mcpelauncher`) |
+| **Microsoft Teams** | Cliente de escritorio comunitario para acceder a Microsoft Teams desde Linux. | Flatpak (`com.github.IsmaelMartinez.teams_for_linux`) |
+| **ZapZap / WhatsApp** | Cliente de escritorio no oficial para WhatsApp Web. | Flatpak (`com.rtosta.zapzap`) |
+| **Juk** | Reproductor y organizador de archivos de música del entorno KDE. | Flatpak (`org.kde.juk`) |
+| **MariaDB** | Servidor de base de datos relacional compatible con el ecosistema MySQL. | APT |
+| **Nginx** | Servidor web y proxy inverso; también puede servir aplicaciones PHP mediante PHP-FPM. | APT |
+| **Apache2** | Servidor web Apache para alojar aplicaciones y sitios web. | APT |
+| **Stack LEMP** | Instala Nginx, MariaDB y PHP-FPM con `php-mysql` de la versión PHP configurada. | APT |
 
-Para Packet Tracer, proporciona la ruta al `.deb` oficial cuando se solicite; si existe un archivo cuyo nombre contiene `PacketTracer` en `~/Downloads`, se ofrece como valor predeterminado. **Brave Origin es únicamente el paquete seleccionado para Linux**. La futura instalación de Brave en Windows debe usar Brave Standard y permanece separada de estos módulos Linux.
+Para Packet Tracer, proporciona la ruta al `.deb` oficial cuando se solicite; si hay un archivo cuyo nombre contiene `PacketTracer` en `~/Downloads`, se ofrece como valor predeterminado. **Brave Origin solo está incluido como paquete Linux**; la instalación de Brave Standard en Windows es independiente.
 
 ---
 

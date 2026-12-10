@@ -44,7 +44,7 @@ Si prefieres ejecutar cada fase manualmente en una terminal de PowerShell como A
 * [**`01-sistema.ps1`**](01-sistema.ps1) *(Requiere Administrador)*:
   * Carga las versiones requeridas desde [`config/versiones.conf`](../config/versiones.conf).
   * Instala el gestor de paquetes **Chocolatey** si no está presente.
-  * Instala **Git**, **PHP 8.3**, **Composer** y **Node.js 20 LTS**.
+  * Instala **Git**, **PHP 8.3**, **Composer** y Node.js desde el canal LTS vigente (mínimo configurado: **24**).
   * Configura automáticamente `php.ini` activando `extension_dir = "ext"` y las extensiones clave (`curl`, `mbstring`, `pdo_mysql`, `openssl`, `fileinfo`, `gd`, `intl`, `sqlite3`).
 
 * [**`02-verificar.ps1`**](02-verificar.ps1):
@@ -54,7 +54,7 @@ Si prefieres ejecutar cada fase manualmente en una terminal de PowerShell como A
   * Ejecuta `choco upgrade all -y` para mantener todas las herramientas al día.
 
 * [**`04-vscode.ps1`**](04-vscode.ps1):
-  * Instala las 13 extensiones recomendadas de VS Code.
+  * Instala las 14 extensiones recomendadas de VS Code.
   * Configura el archivo `%APPDATA%\Code\User\settings.json` con los ajustes estándar.
 
 ---

@@ -11,6 +11,7 @@ $Extensions = @(
     "formulahendry.code-runner",
     "christian-kohler.path-intellisense",
     "cweijan.vscode-office",
+    "usernamehw.errorlens",
 
     # Apariencia & UI
     "webdevnerdstuff.neon-bunny",
