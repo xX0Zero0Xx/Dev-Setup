@@ -140,7 +140,7 @@ sudo ./linux/03-actualizar.sh # 3. Actualiza paquetes del sistema (Opcional)
 
 Desde la opción **Instalar aplicaciones adicionales** del menú de `setup.sh` (o con `./setup.sh --apps`) puedes seleccionar varias aplicaciones para instalar en una sola sesión. Los módulos están separados en `linux/lib/modules/`; las instalaciones APT son idempotentes y las aplicaciones Flatpak se instalan en el perfil del usuario actual.
 
-La lista incluye **Brave Origin** (`brave-origin`), VS Code desde el repositorio oficial de Microsoft, ONLYOFFICE, GNOME Boxes, Cisco Packet Tracer, Minecraft Bedrock Launcher, Teams, ZapZap, MariaDB, Nginx, Apache2 y el stack LEMP. El módulo LEMP instala PHP-FPM, `php-mysql`, MariaDB y Nginx.
+La lista incluye **Brave Origin** (`brave-origin`), VS Code desde el repositorio oficial de Microsoft, ONLYOFFICE, GNOME Boxes, Cisco Packet Tracer, Minecraft Bedrock Launcher, Teams, ZapZap, Juk, MariaDB, Nginx, Apache2 y el stack LEMP. El módulo LEMP instala PHP-FPM, `php-mysql`, MariaDB y Nginx.
 
 Para Packet Tracer, proporciona la ruta al `.deb` oficial cuando se solicite; si existe un archivo cuyo nombre contiene `PacketTracer` en `~/Downloads`, se ofrece como valor predeterminado. **Brave Origin es únicamente el paquete seleccionado para Linux**. La futura instalación de Brave en Windows debe usar Brave Standard y permanece separada de estos módulos Linux.
 
